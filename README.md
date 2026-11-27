@@ -92,8 +92,12 @@ npm test
 # Build client (dist/client) and server (dist/server)
 npm run build
 
-# Run full Playwright E2E suite (builds/starts server automatically)
+# Run full Playwright E2E suite against an already-running server (http://localhost:3000)
 node tests/e2e-suite/run-e2e.mjs
+
+# Or build and auto-start/stop the production server for the E2E suite
+npm run build
+E2E_AUTO_START=1 node tests/e2e-suite/run-e2e.mjs
 
 # Start production server after build
 npm start
